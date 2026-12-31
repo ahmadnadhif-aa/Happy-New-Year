@@ -102,10 +102,10 @@ figcaption{font:700 1.35rem Gaegu,cursive;color:var(--ink);padding:8px 0 0}
 <form id="reply" action="https://formspree.io/f/mbgybkyy" method="POST">
 <input type="hidden" name="_subject" value="Balasan surat dari Silly">
 <label for="msg">Surat rahasia buat Goofy</label>
-<small id="who">ungkapkan apa yang kamu rasakan, balasanmu only Goofy can see it 🤫</small>
+<small id="who">ungkapkan apapun yg kmu rasakan hope wish or whatever, only u can see it </small>
 <textarea id="msg" name="message" required></textarea>
 <input name="_gotcha" tabindex="-1" autocomplete="off">
-<button class="btn" id="send">send to Goofy's heart</button>
+<button class="btn" id="send">send to your heart</button>
 <p id="status" aria-live="polite"></p>
 </form>
 </section>
@@ -133,7 +133,7 @@ $('reply').onsubmit=async e=>{
  try{
   const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
   if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d.error||(d.errors||[]).map(x=>x.message).join(', ')||r.status)}
-  f.reset();$('status').textContent='Terkirim ke Goofy ♡';
+  f.reset();$('status').textContent='Terkirim ke angkasa ♡';
  }catch(err){$('status').textContent='Belum terkirim, tulisanmu masih ada. ('+err.message+')'}
  $('send').disabled=false;
 };
